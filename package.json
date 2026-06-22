@@ -4,10 +4,10 @@
   "private": true,
   "description": "Study scheduler with spaced repetition, Pomodoro timer, and analytics",
   "scripts": {
-    "dev:frontend": "npm run dev --prefix Smart-Study-Scheduler-main/frontend",
-    "dev:backend": "npm run dev --prefix Smart-Study-Scheduler-main/backend",
-    "build:frontend": "npm run build --prefix Smart-Study-Scheduler-main/frontend",
-    "install:all": "npm install --prefix Smart-Study-Scheduler-main/frontend && npm install --prefix Smart-Study-Scheduler-main/backend"
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "install:all": "npm install --prefix frontend && npm install --prefix backend"
   },
   "keywords": [
     "study",

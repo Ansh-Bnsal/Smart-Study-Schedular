@@ -1,31 +1,45 @@
 # Smart Study Scheduler
 
-A full-stack study application with spaced repetition (SRS), Pomodoro timer, topic management, and analytics.
+A study app with spaced repetition, a Pomodoro timer, topic management, and progress analytics.
 
-## Architecture
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)
 
-The project is split into two independent packages:
+## Features
 
-| Package | Stack | Data |
-|---------|-------|------|
-| [`frontend/`](Smart-Study-Scheduler-main/frontend/) | React 19 + Vite | localStorage (standalone mode) |
-| [`backend/`](Smart-Study-Scheduler-main/backend/) | Express 5 + MongoDB | REST API |
+- **Topic management** — organize subjects with difficulty, priority, tags, and notes
+- **Pomodoro timer** — focused study sessions with customizable break intervals
+- **Spaced repetition** — review scheduling based on the SuperMemo algorithm
+- **Analytics** — track study time, streaks, and session history
+- **Schedule view** — calendar of upcoming and overdue reviews
+- **Themes** — light and dark mode
+- **Data backup** — export and import study data as JSON
 
-The frontend currently runs as a self-contained app using browser storage. The backend provides a separate REST API that can be integrated later or used independently.
+## Tech Stack
 
-## Quick Start
+| Layer | Technologies |
+|-------|--------------|
+| Frontend | React 19, Vite, React Router, Context API |
+| Backend | Express 5, MongoDB, Mongoose |
+| Storage | localStorage (frontend) · REST API (backend) |
 
-### Install all dependencies
+The frontend runs as a standalone app in the browser. The backend is a separate REST API for topics, sessions, and analytics.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- MongoDB (required only for the backend)
+
+### Installation
+
+Clone the repository and install dependencies:
 
 ```bash
+git clone https://github.com/Ansh-Bnsal/Smart-Study-Schedular.git
+cd Smart-Study-Schedular
 npm run install:all
-```
-
-Or install each package separately:
-
-```bash
-cd Smart-Study-Scheduler-main/frontend && npm install
-cd ../backend && npm install
 ```
 
 ### Run the frontend
@@ -38,11 +52,11 @@ Open [http://localhost:5173](http://localhost:5173)
 
 ### Run the backend
 
-1. Copy `Smart-Study-Scheduler-main/backend/.env.example` to `.env` and set your MongoDB URI.
-2. Start the server:
-
 ```bash
-npm run dev:backend
+cd backend
+cp .env.example .env
+# Edit .env with your MongoDB URI
+npm run dev
 ```
 
 API available at [http://localhost:8000](http://localhost:8000)
@@ -50,47 +64,45 @@ API available at [http://localhost:8000](http://localhost:8000)
 ## Project Structure
 
 ```
-Smart-Study-Scheduler-main/
-├── Smart-Study-Scheduler-main/
-│   ├── frontend/           # React SPA
-│   │   └── src/
-│   │       ├── components/
-│   │       ├── context/
-│   │       ├── hooks/
-│   │       ├── pages/
-│   │       └── utils/
-│   └── backend/            # Express API
-│       └── src/
-│           ├── controllers/
-│           ├── models/
-│           ├── routes/
-│           ├── db/
-│           └── utils/
-├── package.json            # Root workspace scripts
-├── LICENSE
-└── README.md
+├── frontend/          # React SPA
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── hooks/
+│       ├── pages/
+│       └── utils/
+├── backend/           # Express REST API
+│   └── src/
+│       ├── controllers/
+│       ├── models/
+│       ├── routes/
+│       └── db/
+├── package.json       # Root scripts
+└── LICENSE
 ```
 
-## Features
+## API Endpoints
 
-- Topic management with difficulty, priority, and tags
-- Pomodoro study timer with customizable intervals
-- Spaced repetition scheduling (SuperMemo-style)
-- Study analytics and calendar schedule view
-- Light/dark theme
-- Export/import data as JSON
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/topics` | List topics |
+| POST | `/api/v1/topics` | Create a topic |
+| PUT | `/api/v1/topics/:id` | Update a topic |
+| DELETE | `/api/v1/topics/:id` | Delete a topic |
+| GET | `/api/v1/sessions` | List sessions |
+| POST | `/api/v1/sessions` | Create a session |
+| PUT | `/api/v1/sessions/:id` | Update a session |
+| DELETE | `/api/v1/sessions/:id` | Delete a session |
+| GET | `/api/v1/analytics` | Get analytics summary |
 
-## Git Setup
+## Scripts
 
-This folder is intended to be its own repository (separate from the parent `projects` folder):
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Smart Study Scheduler"
-git remote add origin <your-repo-url>
-git push -u origin main
-```
+| Command | Description |
+|---------|-------------|
+| `npm run install:all` | Install frontend and backend dependencies |
+| `npm run dev:frontend` | Start the React dev server |
+| `npm run dev:backend` | Start the Express dev server |
+| `npm run build:frontend` | Build the frontend for production |
 
 ## License
 
